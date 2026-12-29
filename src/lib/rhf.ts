@@ -32,7 +32,17 @@ export const generatorSchema = z.object({
     ),
     saveForNextTime: z.coerce.boolean<boolean>("Value must be a boolean"),
   }),
-})
+}).refine(
+  (data) =>
+    data.includeUppercase ||
+    data.includeLowercase ||
+    data.includeNumbers ||
+    data.includeSymbols,
+  {
+    message: "At least one character type must be selected",
+    path: ["root", "characterTypes"],
+  }
+)
 
 export type GeneratorSchemaType = z.infer<typeof generatorSchema>
 

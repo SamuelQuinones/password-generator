@@ -190,6 +190,10 @@ export const generateRandomPW = (data: GeneratorSchemaType) => {
   if (includeNumbers) charCodes = charCodes.concat(newNumbers)
   if (includeSymbols) charCodes = charCodes.concat(newSymbols)
 
+  if (charCodes.length === 0) {
+    throw new Error("At least one character type must be selected")
+  }
+
   //* Should each character be unique?
   if (advancedSettings.useDuplicateCharacters) {
     return _standardGeneration(passwordLength, charCodes)
