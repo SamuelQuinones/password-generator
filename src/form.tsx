@@ -98,6 +98,9 @@ export default function GeneratorForm() {
     "includeSymbols",
   ])
 
+  const selectedTypes = watch(basicToggles.map((f) => f.name))
+  const selectedCount = selectedTypes.filter(Boolean).length
+
   const onSubmit = (data: GeneratorSchemaType) => {
     const randomPw = generateRandomPW(data)
     if (data.advancedSettings.saveForNextTime) {
@@ -164,7 +167,11 @@ export default function GeneratorForm() {
                             id={f.id}
                             name={field.name}
                             checked={field.value}
-                            onCheckedChange={field.onChange}
+                            disabled={field.value && selectedCount === 1}
+                            onCheckedChange={(checked) => {
+                              if (!checked && selectedCount === 1) return
+                              field.onChange(checked)
+                            }}
                             aria-invalid={fieldState.invalid}
                           />
                         </Field>
@@ -173,6 +180,9 @@ export default function GeneratorForm() {
                   </CardContent>
                 </Card>
               ))}
+              {selectedCount === 0 && formState.errors.root?.characterTypes && (
+                <FieldError errors={[formState.errors.root.characterTypes]} />
+              )}
             </section>
           </TabsContent>
           <TabsContent
